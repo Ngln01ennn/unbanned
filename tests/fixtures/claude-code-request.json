@@ -1,0 +1,47 @@
+{
+  "model": "claude-sonnet-4-5",
+  "max_tokens": 32000,
+  "stream": true,
+  "system": [
+    { "type": "text", "text": "You are a coding agent.", "cache_control": { "type": "ephemeral" } },
+    { "type": "text", "text": "Work in the current repository." }
+  ],
+  "metadata": { "user_id": "anonymous" },
+  "thinking": { "type": "enabled", "budget_tokens": 8000 },
+  "tools": [
+    {
+      "name": "Read",
+      "description": "Read a file",
+      "input_schema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_path": { "type": "string", "format": "uri" },
+          "format": { "type": "string", "description": "a property literally named format" }
+        },
+        "required": ["file_path"]
+      },
+      "cache_control": { "type": "ephemeral" }
+    },
+    { "type": "web_search_20250305", "name": "web_search", "max_uses": 3 }
+  ],
+  "messages": [
+    { "role": "user", "content": [{ "type": "text", "text": "Open the readme." }] },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "thinking", "thinking": "I should read it.", "signature": "sig" },
+        { "type": "text", "text": "Reading it now." },
+        { "type": "tool_use", "id": "toolu_01", "name": "Read", "input": { "file_path": "README.md" } }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        { "type": "text", "text": "Also summarise it." },
+        { "type": "tool_result", "tool_use_id": "toolu_01", "content": [{ "type": "text", "text": "# hello" }] }
+      ]
+    }
+  ]
+}

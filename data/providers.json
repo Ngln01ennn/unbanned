@@ -1,0 +1,520 @@
+{
+  "$comment": "Verified registry for unbanned. Every value read from an official page or live API on 2026-12-12 (Europe/Berlin). Fields marked unverified MUST be probed by `doctor` and must not be presented as facts. Re-verify before publishing.",
+  "verifiedAt": "2026-12-12",
+  "tiers": {
+    "free-strong": {
+      "claudeSlot": "opus",
+      "routes": [
+        [
+          "gemini",
+          "gemini-4-hydrogen"
+        ],
+        [
+          "openrouter",
+          "nvidia/nemotron-3-ultra-550b-a55b:free"
+        ],
+        [
+          "nvidia",
+          "moonshotai/kimi-k3.1-pro"
+        ],
+        [
+          "groq",
+          "openai/gpt-oss-120b"
+        ]
+      ]
+    },
+    "free-balanced": {
+      "claudeSlot": "sonnet",
+      "routes": [
+        [
+          "gemini",
+          "gemini-3.8-flash"
+        ],
+        [
+          "groq",
+          "qwen/qwen3.8-27b"
+        ],
+        [
+          "zai",
+          "GLM-4.7-Flash"
+        ],
+        [
+          "openrouter",
+          "google/gemma-4-31b-it:free"
+        ]
+      ]
+    },
+    "free-fast": {
+      "claudeSlot": "haiku",
+      "routes": [
+        [
+          "groq",
+          "openai/gpt-oss-20b"
+        ],
+        [
+          "gemini",
+          "gemini-3.5-flash-lite"
+        ],
+        [
+          "openrouter",
+          "nvidia/nemotron-3.5-lightning:free"
+        ],
+        [
+          "sambanova",
+          "gpt-oss-120b"
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "id": "gemini",
+      "name": "Google AI Studio (Gemini API)",
+      "tier": "A",
+      "status": "verified",
+      "signupUrl": "https://aistudio.google.com/apikey",
+      "envKey": "GEMINI_API_KEY",
+      "cardRequired": false,
+      "cardNote": "No card for the Free tier; some projects need verification.",
+      "protocols": {
+        "openai": "https://generativelanguage.googleapis.com/v1beta/openai/"
+      },
+      "freeModels": [
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-2.5-flash-lite"
+      ],
+      "notFree": [
+        "gemini-4-carbon",
+        "gemini-4-neon",
+        "gemini-4-argon",
+        "gemini-3.1-pro-preview"
+      ],
+      "limits": {
+        "published": false,
+        "note": "Per-model free RPM/TPM/RPD not published; visible only in AI Studio > Rate limits. Limits are per project, not per key. RPD resets at midnight Pacific. The '1,500 RPD for Hydrogen' figure is NOT official.",
+        "rpdReset": "00:00 America/Los_Angeles"
+      },
+      "toolsStreaming": "documented",
+      "caveats": [
+        "Free-tier prompts: 'Used to improve our products: Yes' (pricing page). Must be shown in README/privacy docs.",
+        "Reasoning cannot be turned off on Gemini 3/4.",
+        "Schema sanitizer must strip $schema, additionalProperties and unsupported format values."
+      ],
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/rate-limits",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/openai"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "tier": "A",
+      "status": "verified",
+      "signupUrl": "https://console.groq.com/keys",
+      "envKey": "GROQ_API_KEY",
+      "cardRequired": false,
+      "cardNote": "Free tier needs no payment method; card only to upgrade to Developer.",
+      "protocols": {
+        "openai": "https://api.groq.com/openai/v1"
+      },
+      "freeModels": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b"
+      ],
+      "limits": {
+        "published": true,
+        "perModel": {
+          "rpm": 30,
+          "rpd": 1000,
+          "tpm": 8000,
+          "tpd": 200000
+        },
+        "note": "Docs table labelled oddly ('base limits for the Developer plan'); doctor must confirm against the account Limits page. Cached tokens don't count.",
+        "headers": [
+          "x-ratelimit-*",
+          "retry-after"
+        ]
+      },
+      "toolsStreaming": "streaming documented; tools via doctor probe",
+      "caveats": [
+        "Some OpenAI fields return 400 on Groq; strip unsupported fields per provider."
+      ],
+      "sources": [
+        "https://console.groq.com/docs/rate-limits",
+        "https://console.groq.com/docs/billing-faqs",
+        "https://console.groq.com/docs/openai"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter (:free models)",
+      "tier": "A",
+      "status": "verified",
+      "signupUrl": "https://openrouter.ai/keys",
+      "envKey": "OPENROUTER_API_KEY",
+      "cardRequired": false,
+      "cardNote": "No card to start.",
+      "protocols": {
+        "openai": "https://openrouter.ai/api/v1",
+        "anthropic": "https://openrouter.ai/api"
+      },
+      "freeModels": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "google/gemma-4-31b-it:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "meta/muse-ember-1.1:free",
+        "recursive/flint-v1.1:free",
+        "scaledown/toolcall:free",
+        "liquid/lfm-3-1.7b:free",
+        "~recursive/flint-latest:free"
+      ],
+      "freeModelsNote": "11 :free models live on 2026-12-12 (the last entry is an alias), all advertising `tools` in the live /models API. List changes often; daily-check.yml diffs it.",
+      "limits": {
+        "published": true,
+        "rpm": 20,
+        "rpd": {
+          "under10UsdPurchasedAllTime": 50,
+          "atLeast10UsdPurchased": 1000
+        },
+        "note": "A negative balance returns 402 even on free models."
+      },
+      "toolsStreaming": "tools listed in supported_parameters",
+      "caveats": [
+        "OpenRouter's own Claude Code guide: Claude Code is only guaranteed with the Anthropic first-party provider."
+      ],
+      "sources": [
+        "https://openrouter.ai/docs/api-reference/limits",
+        "https://openrouter.ai/api/v1/models",
+        "https://openrouter.ai/docs/guides/guides/claude-code-integration"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "zai",
+      "name": "Z.ai (Zhipu) GLM Flash",
+      "tier": "A",
+      "status": "verified",
+      "signupUrl": "https://z.ai/manage-apikey/apikey-list",
+      "envKey": "ZAI_API_KEY",
+      "cardRequired": null,
+      "cardNote": "UNVERIFIED: phone/verification may apply.",
+      "protocols": {
+        "openai": "https://api.z.ai/api/paas/v4/",
+        "anthropic": "https://api.z.ai/api/anthropic"
+      },
+      "protocolNotes": "Anthropic endpoint is documented for the GLM Coding Plan; free-key access to it is UNVERIFIED. Default to the OpenAI endpoint.",
+      "freeModels": [
+        "GLM-4.7-Flash",
+        "GLM-4.5-Flash"
+      ],
+      "limits": {
+        "published": false,
+        "note": "No numeric limits published. Concurrency varies by user/plan. Error 1302 = rate limited (treat like 429)."
+      },
+      "toolsStreaming": "function calling per docs; doctor probe",
+      "caveats": [
+        "Other models show 'Limited-time Free' only for cached-input storage, not the models themselves."
+      ],
+      "sources": [
+        "https://docs.z.ai/guides/overview/pricing",
+        "https://docs.z.ai/guides/overview/quick-start",
+        "https://docs.z.ai/devpack/tool/claude"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA API Catalog (build.nvidia.com / NIM)",
+      "tier": "A",
+      "status": "partly-verified",
+      "signupUrl": "https://build.nvidia.com",
+      "envKey": "NVIDIA_API_KEY",
+      "cardRequired": false,
+      "cardNote": "Free NVIDIA Developer Program account. Phone UNVERIFIED.",
+      "protocols": {
+        "openai": "https://integrate.api.nvidia.com/v1"
+      },
+      "freeModels": [
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "moonshotai/kimi-k3.1-pro",
+        "z-ai/glm-5.3-flash",
+        "minimaxai/minimax-m3.1-flash",
+        "mistralai/mistral-large-4-1t-a52b"
+      ],
+      "freeModelsNote": "33 models in the live /v1/models list on 2026-12-12; the above are highlights.",
+      "limits": {
+        "published": false,
+        "note": "Free 'for prototyping' for Developer Program members (NIM FAQ). No credit system since Sep 2025. Per-model limits unpublished. ~40 RPM is a third-party report (UNVERIFIED) — do not present as fact."
+      },
+      "toolsStreaming": "per model; doctor probe",
+      "caveats": [
+        "Prototyping-only terms — say so in README.",
+        "NVIDIA explicitly warns against duplicate accounts."
+      ],
+      "sources": [
+        "https://integrate.api.nvidia.com/v1/models",
+        "https://docs.api.nvidia.com/nim/docs/product"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "sambanova",
+      "name": "SambaNova Cloud",
+      "tier": "B",
+      "status": "verified",
+      "signupUrl": "https://cloud.sambanova.ai",
+      "envKey": "SAMBANOVA_API_KEY",
+      "cardRequired": false,
+      "cardNote": "Free tier = no payment method linked.",
+      "protocols": {
+        "openai": "https://api.sambanova.ai/v1"
+      },
+      "freeModels": [
+        "gpt-oss-120b",
+        "gemma-4-31B-it"
+      ],
+      "limits": {
+        "published": true,
+        "perModel": {
+          "rpm": 20,
+          "rpd": 20,
+          "tpd": 200000
+        },
+        "note": "All models 'Preview'. 20 requests/day = emergency fallback only."
+      },
+      "toolsStreaming": "doctor probe",
+      "caveats": [
+        "Evaluation terms, not production."
+      ],
+      "sources": [
+        "https://docs.sambanova.ai/docs/en/models/rate-limits",
+        "https://api.sambanova.ai/v1/models"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere (trial key)",
+      "tier": "B",
+      "status": "verified",
+      "signupUrl": "https://dashboard.cohere.com/api-keys",
+      "envKey": "COHERE_API_KEY",
+      "cardRequired": false,
+      "cardNote": "Trial key is free.",
+      "protocols": {
+        "openai": "https://api.cohere.ai/compatibility/v1"
+      },
+      "freeModels": [],
+      "freeModelsNote": "Command A, Command A Reasoning, Command R+, North Mini Code — exact API IDs UNVERIFIED; resolve via the models page / doctor before shipping defaults.",
+      "limits": {
+        "published": true,
+        "rpmPerModel": 20,
+        "callsPerMonth": 1000
+      },
+      "toolsStreaming": "Compatibility API supports streaming and tool use",
+      "caveats": [
+        "Trial keys are not for production."
+      ],
+      "sources": [
+        "https://docs.cohere.com/docs/rate-limits",
+        "https://docs.cohere.com/docs/compatibility-api"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI",
+      "tier": "B",
+      "status": "verified",
+      "signupUrl": "https://dash.cloudflare.com",
+      "envKey": "CLOUDFLARE_API_TOKEN",
+      "extraEnv": [
+        "CLOUDFLARE_ACCOUNT_ID"
+      ],
+      "cardRequired": false,
+      "cardNote": "Free Workers plan.",
+      "protocols": {
+        "openai": "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1"
+      },
+      "freeModels": [],
+      "freeModelsNote": "Small catalog models only.",
+      "notFree": [
+        "@cf/moonshotai/kimi-k2.6",
+        "kimi-k2.7-code",
+        "@cf/zai-org/glm-5.2",
+        "@cf/zai-org/glm-5.3",
+        "@cf/zai-org/glm-5.3-flash",
+        "DeepSeek V4 variants",
+        "inkling-2-small"
+      ],
+      "limits": {
+        "published": true,
+        "neuronsPerDay": 10000,
+        "reset": "00:00 UTC"
+      },
+      "toolsStreaming": "doctor probe",
+      "caveats": [
+        "Too small for agent loops; use only for the haiku/title/summary slot."
+      ],
+      "sources": [
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "tier": "B",
+      "status": "partly-verified",
+      "label": "free trial, card needed",
+      "signupUrl": "https://cloud.cerebras.ai",
+      "envKey": "CEREBRAS_API_KEY",
+      "cardRequired": true,
+      "cardNote": "Card required to get the one-time $5 promo credit (expires in 30 days, no auto-charge).",
+      "protocols": {
+        "openai": "https://api.cerebras.ai/v1"
+      },
+      "freeModels": [
+        "gpt-oss-120b",
+        "qwen-3.8-27b",
+        "inkling-2-small"
+      ],
+      "freeModelsNote": "inkling-2-small is eval until 13 Jan 2027.",
+      "limits": {
+        "published": true,
+        "trial": {
+          "gpt-oss-120b": {
+            "rpm": 5,
+            "uncachedTpm": 30000,
+            "tpd": 1000000
+          },
+          "qwen-3.8-27b": {
+            "rpm": 300,
+            "uncachedTpm": 150000,
+            "dailyCap": null
+          }
+        },
+        "note": "Cerebras estimates TPM from max_tokens — clamp max_tokens."
+      },
+      "toolsStreaming": "doctor probe",
+      "caveats": [
+        "Not 'free' — label as trial.",
+        "Credits revoked for duplicate accounts."
+      ],
+      "sources": [
+        "https://inference-docs.cerebras.ai/support/rate-limits",
+        "https://www.cerebras.ai/pricing"
+      ],
+      "verifiedAt": "2026-12-12"
+    }
+  ],
+  "local": [
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "status": "verified",
+      "anthropicBaseUrl": "http://localhost:11434",
+      "authToken": "ollama",
+      "protocols": {
+        "anthropic": "http://localhost:11434"
+      },
+      "notes": "Subset of the Messages API: messages, streaming, function calling on compatible models; tool-choice controls and deferred tools unsupported.",
+      "sources": [
+        "https://docs.ollama.com/api/anthropic-compatibility"
+      ],
+      "verifiedAt": "2026-12-12"
+    },
+    {
+      "id": "lmstudio",
+      "name": "LM Studio",
+      "status": "verified",
+      "anthropicBaseUrl": "http://localhost:1234",
+      "authToken": "lmstudio",
+      "protocols": {
+        "anthropic": "http://localhost:1234"
+      },
+      "notes": "POST /v1/messages supported.",
+      "sources": [
+        "https://lmstudio.ai/docs/developer/anthropic-compat"
+      ],
+      "verifiedAt": "2026-12-12"
+    }
+  ],
+  "graveyard": [
+    {
+      "name": "GitHub Models",
+      "status": "retired",
+      "detail": "Retired 30 Jul 2026 (playground, catalog, inference API, BYOK gone).",
+      "source": "https://docs.github.com/en/github-models"
+    },
+    {
+      "name": "Mistral La Plateforme / Codestral (Free mode)",
+      "status": "not-free",
+      "detail": "Free mode has no API usage; calls fail with HTTP 402 (code 2314).",
+      "source": "https://docs.mistral.ai"
+    },
+    {
+      "name": "Hugging Face Inference Providers",
+      "status": "not-free",
+      "detail": "Free users get no monthly credits (PRO gets $2).",
+      "source": "https://huggingface.co/docs/inference-providers/pricing"
+    },
+    {
+      "name": "Ollama Cloud",
+      "status": "not-free",
+      "detail": "'Pay as you go $0' = no subscription, tokens billed; credits only on Max/Team.",
+      "source": "https://ollama.com/pricing"
+    },
+    {
+      "name": "Chutes",
+      "status": "not-free",
+      "detail": "Per-token pricing.",
+      "source": "https://chutes.ai/pricing"
+    },
+    {
+      "name": "DeepSeek",
+      "status": "paid",
+      "detail": "Paid. Anthropic-native endpoint https://api.deepseek.com/anthropic (deepseek-flash, deepseek-v4-pro) — supported as paid passthrough only.",
+      "source": "https://api-docs.deepseek.com/guides/anthropic_api"
+    },
+    {
+      "name": "Moonshot / Kimi",
+      "status": "paid",
+      "detail": "Paid. Chat Completions, Responses and Messages API; kimi-k3.1-pro, kimi-k3.1-pro-highspeed.",
+      "source": "https://platform.kimi.ai"
+    },
+    {
+      "name": "OpenCode Zen free models",
+      "status": "client-locked",
+      "detail": "Free-tier chat models require OpenCode. Do NOT proxy (ToS); document 'use OpenCode directly'.",
+      "source": "https://opencode.ai/docs/zen/"
+    },
+    {
+      "name": "Roo Code",
+      "status": "shut-down",
+      "detail": "Shut down 15 May 2026 (alternatives: Cline, ZooCode fork, Kilo).",
+      "source": "https://github.com/RooCodeInc/Roo-Code-Docs/blob/main/docs/sunset.md"
+    },
+    {
+      "name": "SiliconFlow, Kilo Gateway, Together, Fireworks",
+      "status": "unverified",
+      "detail": "No official free-tier page confirmed; excluded from v1.",
+      "source": null
+    }
+  ]
+}

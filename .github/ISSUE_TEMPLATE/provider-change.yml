@@ -1,0 +1,44 @@
+name: Provider change
+description: A free limit, model or endpoint changed, or a provider stopped being free.
+title: "[provider] "
+labels: [provider-change]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The registry only accepts facts from official sources (the provider's own docs, pricing page or live API).
+        Blog posts, forum threads and screenshots of third-party sites are not enough.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider id
+      description: As in data/providers.json (gemini, groq, openrouter, zai, nvidia, sambanova, cohere, cloudflare, cerebras, ollama, lmstudio) or a new one.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: Old value -> new value (limits, model IDs, base URL, card requirement, ...).
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date you checked (YYYY-MM-DD)
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This is an official free tier usable with one personal key (no account farming or key rotation).
+          required: true

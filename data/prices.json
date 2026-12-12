@@ -1,0 +1,20 @@
+{
+  "$comment": "Reference list prices used ONLY to estimate 'money saved'. These are estimates, not a bill. Re-check the source before quoting numbers.",
+  "estimate": true,
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "checkedAt": "2026-11-03",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "slots": {
+    "opus": { "model": "Claude Opus 5.5", "input": 4.0, "output": 20.0 },
+    "sonnet": { "model": "Claude Sonnet 5.5", "input": 2.0, "output": 10.0 },
+    "haiku": { "model": "Claude Haiku 5.5", "input": 0.1, "output": 0.5, "note": "Price for prompts up to 100K tokens." }
+  },
+  "subscriptionReference": {
+    "name": "Claude Max",
+    "usdPerMonth": 200,
+    "source": "https://claude.com/pricing",
+    "checkedAt": "2026-12-12",
+    "estimate": true
+  }
+}

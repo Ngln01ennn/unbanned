@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ngln01ennn/unbanned/data/providers.schema.json",
+  "title": "unbanned provider registry",
+  "type": "object",
+  "required": ["verifiedAt", "tiers", "providers", "local", "graveyard"],
+  "additionalProperties": false,
+  "properties": {
+    "$comment": { "type": "string" },
+    "verifiedAt": { "type": "string", "format": "date" },
+    "tiers": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/tier" }
+    },
+    "providers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/provider" } },
+    "local": { "type": "array", "items": { "$ref": "#/$defs/local" } },
+    "graveyard": { "type": "array", "items": { "$ref": "#/$defs/graveyard" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "url": { "type": "string", "format": "uri" },
+    "tier": {
+      "type": "object",
+      "required": ["claudeSlot", "routes"],
+      "additionalProperties": false,
+      "properties": {
+        "claudeSlot": { "enum": ["opus", "sonnet", "haiku"] },
+        "routes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "prefixItems": [{ "$ref": "#/$defs/id" }, { "type": "string", "minLength": 1 }]
+          }
+        }
+      }
+    },
+    "count": { "type": "integer", "minimum": 0 },
+    "limits": {
+      "type": "object",
+      "required": ["published"],
+      "additionalProperties": false,
+      "properties": {
+        "published": { "type": "boolean" },
+        "note": { "type": "string" },
+        "rpdReset": { "type": "string" },
+        "reset": { "type": "string" },
+        "headers": { "type": "array", "items": { "type": "string" } },
+        "perModel": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rpm": { "$ref": "#/$defs/count" },
+            "rpd": { "$ref": "#/$defs/count" },
+            "tpm": { "$ref": "#/$defs/count" },
+            "tpd": { "$ref": "#/$defs/count" }
+          }
+        },
+        "rpm": { "$ref": "#/$defs/count" },
+        "rpd": {
+          "anyOf": [
+            { "$ref": "#/$defs/count" },
+            {
+              "type": "object",
+              "required": ["under10UsdPurchasedAllTime", "atLeast10UsdPurchased"],
+              "additionalProperties": false,
+              "properties": {
+                "under10UsdPurchasedAllTime": { "$ref": "#/$defs/count" },
+                "atLeast10UsdPurchased": { "$ref": "#/$defs/count" }
+              }
+            }
+          ]
+        },
+        "rpmPerModel": { "$ref": "#/$defs/count" },
+        "callsPerMonth": { "$ref": "#/$defs/count" },
+        "neuronsPerDay": { "$ref": "#/$defs/count" },
+        "trial": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rpm": { "$ref": "#/$defs/count" },
+              "uncachedTpm": { "$ref": "#/$defs/count" },
+              "tpd": { "$ref": "#/$defs/count" },
+              "dailyCap": { "type": ["integer", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "tier",
+        "status",
+        "signupUrl",
+        "envKey",
+        "cardRequired",
+        "cardNote",
+        "protocols",
+        "freeModels",
+        "limits",
+        "toolsStreaming",
+        "caveats",
+        "sources",
+        "verifiedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "tier": { "enum": ["A", "B"] },
+        "status": { "enum": ["verified", "partly-verified"] },
+        "label": { "type": "string" },
+        "signupUrl": { "$ref": "#/$defs/url" },
+        "envKey": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "extraEnv": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } },
+        "cardRequired": { "type": ["boolean", "null"] },
+        "cardNote": { "type": "string" },
+        "protocols": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "openai": { "type": "string", "pattern": "^https://" },
+            "anthropic": { "type": "string", "pattern": "^https://" }
+          }
+        },
+        "protocolNotes": { "type": "string" },
+        "freeModels": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "freeModelsNote": { "type": "string" },
+        "notFree": { "type": "array", "items": { "type": "string" } },
+        "limits": { "$ref": "#/$defs/limits" },
+        "toolsStreaming": { "type": "string" },
+        "caveats": { "type": "array", "items": { "type": "string" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/url" } },
+        "verifiedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "local": {
+      "type": "object",
+      "required": ["id", "name", "status", "anthropicBaseUrl", "authToken", "protocols", "notes", "sources", "verifiedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "status": { "type": "string" },
+        "anthropicBaseUrl": { "type": "string", "pattern": "^http://localhost:\\d+$" },
+        "authToken": { "type": "string" },
+        "protocols": {
+          "type": "object",
+          "required": ["anthropic"],
+          "additionalProperties": false,
+          "properties": { "anthropic": { "type": "string", "pattern": "^http://localhost:\\d+$" } }
+        },
+        "notes": { "type": "string" },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/url" } },
+        "verifiedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "graveyard": {
+      "type": "object",
+      "required": ["name", "status", "detail", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string" },
+        "detail": { "type": "string" },
+        "source": { "anyOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }] }
+      }
+    }
+  }
+}

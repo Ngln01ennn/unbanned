@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Zero runtime dependencies: only GitHub Actions are tracked.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

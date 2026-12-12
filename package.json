@@ -1,0 +1,59 @@
+{
+  "name": "unbanned",
+  "version": "0.1.0",
+  "description": "Run Claude Code, Codex, Cline & OpenCode on free AI APIs. One command. Auto-failover. $0.",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cline",
+    "opencode",
+    "llm-router",
+    "free-ai",
+    "openrouter",
+    "gemini",
+    "groq",
+    "cli"
+  ],
+  "author": "N01ennn",
+  "license": "MIT",
+  "homepage": "https://github.com/Ngln01ennn/unbanned#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ngln01ennn/unbanned.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ngln01ennn/unbanned/issues"
+  },
+  "type": "module",
+  "bin": {
+    "unbanned": "bin/unbanned.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "data",
+    "README.md",
+    "LICENSE",
+    "DISCLAIMER.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
+    "test": "node scripts/run-tests.mjs",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "readme:table": "tsx scripts/gen-readme-table.ts",
+    "check:links": "tsx scripts/check-links.ts",
+    "check:free": "tsx scripts/verify-free-models.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
